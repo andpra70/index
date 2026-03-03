@@ -1,0 +1,34 @@
+{
+  "apps": [
+    {
+      "name": "Galleria",
+      "url": "http://{{HOST}}:6060",
+      "description": "Applicazione per navigare raccolte visuali con una presentazione più orientata alle immagini."
+    },
+    {
+      "name": "MiniCMS",
+      "url": "http://{{HOST}}:6061",
+      "description": "Interfaccia leggera per gestire contenuti e pagine partendo da una struttura minimale."
+    },
+    {
+      "name": "Watermark",
+      "url": "http://{{HOST}}:6062",
+      "description": "Applicazione per aggiungere filigrane alle immagini, utile per proteggere i diritti d'autore o per branding."
+    },
+    {
+      "name": "Catalogo Opere",
+      "url": "http://{{HOST}}:6063",
+      "description": "Editor per comporre cataloghi di opere e impaginarli in formato libro."
+    },
+    {
+      "name": "Crawler",
+      "url": "http://{{HOST}}:6064",
+      "description": "Applicazione per raccogliere contenuti da siti web."
+    },
+    {
+      "name": "Calendario",
+      "url": "http://{{HOST}}:6065",
+      "description": "Editor per comporre calendari e gestire eventi."
+    }
+  ]
+}
