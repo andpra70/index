@@ -2,7 +2,7 @@
   "apps": [
     {
       "name": "Galleria",
-      "url": "http://{{HOST}}:6060",
+      "url": "http://{{HOST}}:{{PORT}}60",
       "description": "Applicazione per navigare raccolte visuali con una presentazione più orientata alle immagini."
     },
     {
