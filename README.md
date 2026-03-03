@@ -19,7 +19,7 @@ Sito web statico servito da `nginx` che mostra un indice di applicazioni leggend
   "apps": [
     {
       "name": "Nome applicazione",
-      "url": "http://{{HOST}}:3000",
+      "url": "http://{{HOST}}:{{PORT}}63",
       "description": "Descrizione breve"
     }
   ]
@@ -27,6 +27,8 @@ Sito web statico servito da `nginx` che mostra un indice di applicazioni leggend
 ```
 
 Il placeholder `{{HOST}}` viene sostituito nel browser con l'host corrente della pagina.
+Il placeholder `{{PORT}}NN` usa la porta corrente come base, azzera le ultime due cifre e somma `NN`.
+Esempio: se la pagina corrente e` `http://host:50001`, `{{PORT}}63` diventa `50063`.
 
 ## Avvio
 

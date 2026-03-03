@@ -29,8 +29,26 @@ function validateApps(config) {
   });
 }
 
+function getBasePort() {
+  const fallbackPort =
+    window.location.port ||
+    (window.location.protocol === "https:" ? "443" : "80");
+  const portNumber = Number.parseInt(fallbackPort, 10);
+
+  if (Number.isNaN(portNumber)) {
+    throw new Error("Porta corrente non valida.");
+  }
+
+  return Math.floor(portNumber / 100) * 100;
+}
+
 function resolveAppUrl(url) {
-  return url.replaceAll("{{HOST}}", window.location.hostname);
+  const withHost = url.replaceAll("{{HOST}}", window.location.hostname);
+
+  return withHost.replace(/\{\{PORT\}\}(\d+)/g, (_, suffix) => {
+    const resolvedPort = getBasePort() + Number.parseInt(suffix, 10);
+    return String(resolvedPort);
+  });
 }
 
 function renderApps(apps) {
