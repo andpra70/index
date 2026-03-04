@@ -1,8 +1,56 @@
 services:
   app-index:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: docker.io/andpra70/app-index:latest
+    container_name: app-index
+    pull_policy: always
+    restart: unless-stopped
     ports:
       - "6999:80"
+
+  galleria:
+    image: docker.io/andpra70/galleria:latest
+    container_name: galleria
+    pull_policy: always
     restart: unless-stopped
+    ports:
+      - "6960:80"
+
+  minicms:
+    image: docker.io/andpra70/minicms:latest
+    container_name: minicms
+    pull_policy: always
+    restart: unless-stopped
+    ports:
+      - "6961:80"
+
+  watermark:
+    image: docker.io/andpra70/watermark:latest
+    container_name: watermark
+    pull_policy: always
+    restart: unless-stopped
+    ports:
+      - "6962:80"
+
+  catalogo-opere:
+    image: docker.io/andpra70/catalogo-opere:latest
+    container_name: catalogo-opere
+    pull_policy: always
+    restart: unless-stopped
+    ports:
+      - "6963:80"
+
+  crawler:
+    image: docker.io/andpra70/crawler:latest
+    container_name: crawler
+    pull_policy: always
+    restart: unless-stopped
+    ports:
+      - "6964:80"
+
+  calendario:
+    image: docker.io/andpra70/calendario:latest
+    container_name: calendario
+    pull_policy: always
+    restart: unless-stopped
+    ports:
+      - "6965:80"

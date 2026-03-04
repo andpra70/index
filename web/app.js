@@ -2,6 +2,7 @@ const statusElement = document.getElementById("status");
 const appsGridElement = document.getElementById("apps-grid");
 const appsCountElement = document.getElementById("apps-count");
 const cardTemplate = document.getElementById("app-card-template");
+const currentBaseUrl = new URL(document.baseURI);
 
 async function loadConfig() {
   const response = await fetch("./config.json", { cache: "no-store" });
@@ -44,11 +45,12 @@ function getBasePort() {
 
 function resolveAppUrl(url) {
   const withHost = url.replaceAll("{{HOST}}", window.location.hostname);
-
-  return withHost.replace(/\{\{PORT\}\}(\d+)/g, (_, suffix) => {
+  const withResolvedPort = withHost.replace(/\{\{PORT\}\}(\d+)/g, (_, suffix) => {
     const resolvedPort = getBasePort() + Number.parseInt(suffix, 10);
     return String(resolvedPort);
   });
+
+  return new URL(withResolvedPort, currentBaseUrl).href;
 }
 
 function renderApps(apps) {
